@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Studio - Empaquetador y Convertidor</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- JSZip para crear archivos ZIP en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    
+    <!-- Pestañas de navegación sutiles -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-zip">1. Crear ZIP</button>
+      <i data-lucide="arrow-right" class="nav-arrow"></i>
+      <button class="nav-tab" id="tab-apk">2. Convertir a APK</button>
+    </div>
+
+    <!-- VISTA 1: HTML a ZIP -->
+    <div class="converter-box" id="view-zip">
+      <div class="intro">
+        <h1 class="gradient-text">Empaquetar Web</h1>
+        <p>Sube la carpeta de tu web (HTML, CSS, JS) y conviértela en un archivo .zip listo para la App.</p>
+      </div>
+
+      <div class="upload-area" id="folder-drop-zone">
+        <!-- webkitdirectory permite seleccionar carpetas completas -->
+        <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+        <div class="upload-content">
+          <i data-lucide="folder-open" class="icon"></i>
+          <h3>Seleccionar Carpeta</h3>
+          <p id="folder-name-display">Arrastra una carpeta o haz clic</p>
+        </div>
+      </div>
+
+      <div class="file-list hidden" id="file-list-container">
+        <p class="qr-title"><span id="file-count">0</span> archivos detectados:</p>
+        <div class="scrolling-list" id="file-list"></div>
+      </div>
+
+      <button class="btn-primary" id="btn-create-zip" disabled>
+        <i data-lucide="package"></i> Generar Archivo ZIP
+      </button>
+
+      <!-- Resultado de la creación del ZIP -->
+      <div class="result-section hidden" id="zip-result-section">
+        <i data-lucide="check-circle" class="icon-success"></i>
+        <h3>¡ZIP Creado con Éxito!</h3>
+        <p>Tu proyecto web ha sido empaquetado correctamente.</p>
+        
+        <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+          <button class="btn-secondary" id="btn-download-zip" style="width: 100%;">
+            <i data-lucide="download"></i> Guardar ZIP
+          </button>
+          <button class="btn-primary" id="btn-send-to-apk" style="width: 100%;">
+            <i data-lucide="smartphone"></i> Convertir a APK
+          </button>
+        </div>
+        <button class="btn-secondary" id="btn-reset-zip" style="margin-top:1rem; border:none;">Nuevo empaquetado</button>
+      </div>
+    </div>
+
+
+    <!-- VISTA 2: ZIP a APK (La que ya teníamos) -->
+    <div class="converter-box hidden" id="view-apk">
+      <div class="intro">
+        <h1 class="gradient-text">HTML a APK</h1>
+        <p>Convierte tu proyecto web empaquetado (.zip) en aplicación Android.</p>
+      </div>
+
+      <div id="setup-section" class="setup-section">
+        <div class="form-grid">
+          
+          <div class="upload-area" id="drop-zone">
+            <input type="file" id="file-input" accept=".zip" hidden>
+            <div class="upload-content">
+              <i data-lucide="file-archive" class="icon" id="zip-icon"></i>
+              <h3>Archivo Web (.zip)</h3>
+              <p id="file-name-display">Arrastra o haz clic</p>
+            </div>
+          </div>
+          
+          <div class="icon-upload-area" id="icon-drop-zone">
+            <input type="file" id="icon-input" accept="image/png, image/jpeg" hidden>
+            <img id="icon-preview" class="icon-preview hidden" alt="Icon preview">
+            <div class="upload-content" id="icon-placeholder">
+              <i data-lucide="image" class="icon"></i>
+              <h3>Ícono de la App</h3>
+              <p>Opcional (PNG/JPG)</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="app-name" placeholder="Nombre de la Aplicación (Ej: Mi App)">
+        </div>
+
+        <button class="btn-primary" id="start-btn" disabled>
+          <i data-lucide="play"></i> Iniciar Conversión
+        </button>
+      </div>
+
+      <!-- Progreso y Resultado APK -->
+      <div class="progress-section hidden" id="progress-section">
+        <div class="status-text" id="status-text">Analizando archivo...</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="result-section hidden" id="result-section">
+        <i data-lucide="check-circle" class="icon-success"></i>
+        <h3>¡Conversión Completada!</h3>
+        <p>Tu aplicación <strong id="result-app-name"></strong> está lista para ser instalada en Android.</p>
+        
+        <div class="qr-container">
+          <p class="qr-title">Escanea para descargar en móvil:</p>
+          <img id="qr-code" src="" alt="QR Code" class="qr-image">
+        </div>
+
+        <button class="btn-download" id="download-btn">
+          <i data-lucide="download"></i> Descargar APK al PC
+        </button>
+        <button class="btn-secondary" id="reset-btn">Convertir otro archivo</button>
+      </div>
+    </div>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
